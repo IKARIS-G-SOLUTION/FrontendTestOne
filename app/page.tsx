@@ -1,26 +1,17 @@
+import { Suspense } from "react";
 import Link from "next/link";
-import ProductCard from "@/components/product-card";
-import CategoryCarousel from "@/components/category-carousel";
+import CategoryCarouselSection from "@/components/category-carousel-section";
 import BrandCarousel from "@/components/brand-carousel";
 import HeroCarousel from "@/components/hero-carousel";
-import { products } from "@/lib/products";
-import { categorias } from "@/lib/categories";
+import {
+  CategoryProductsSections,
+  ProductSectionsSkeleton,
+  WeeklyProductsSection,
+} from "@/components/home-product-sections";
 import Image from "next/image";
 import SociosCarousel from "@/components/socios-carousel";
 
 export default function Home() {
-  const featuredProducts = products.slice();
-  const featuredCategories = categorias.slice();
-  const categoryOneProducts = products.filter(
-    (product) => product.category.slug === "category-number-1",
-  );
-  const categoryTwoProducts = products.filter(
-    (product) => product.category.slug === "category-number-2",
-  );
-  const categoryThreeProducts = products.filter(
-    (product) => product.category.slug === "category-number-3",
-  );
-
   return (
     <main className="flex-1">
       {/* banner  main*/}
@@ -38,7 +29,13 @@ export default function Home() {
             Categorías
           </h2>
         </div>
-        <CategoryCarousel categories={featuredCategories} />
+        <Suspense
+          fallback={
+            <div className="h-[260px] animate-pulse rounded-2xl bg-muted" />
+          }
+        >
+          <CategoryCarouselSection />
+        </Suspense>
       </section>
 
       <div className="mx-auto w-[calc(100%_-_48px)] max-w-[1820px] py-[36px] max-[720px]:w-[calc(100%_-_32px)] max-[720px]:max-w-[560px] max-[720px]:py-14 flex lg:flex-row flex-col gap-6 ">
@@ -59,32 +56,9 @@ export default function Home() {
           </div>
         </aside>
 
-        <section className="w-full">
-          <div className="mb-7 flex items-end justify-between gap-5">
-            <div>
-              <p className="mb-3 text-[0.76rem] font-bold uppercase tracking-[0.12em] text-[#687365]">
-                Hechos para ti
-              </p>
-              <h2 className="m-0 text-[clamp(1.9rem,4vw,2.6rem)] tracking-[-0.05em]">
-                Lo más vendido de la semana
-              </h2>
-            </div>
-            <Link
-              className="pb-[5px] text-[0.94rem] font-bold hover:text-[var(--foreground)]"
-              href="/productos"
-            >
-              Ver todo{" "}
-              <span className="ml-[5px]" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </div>
-          <div className="grid grid-cols-4 gap-6 max-[720px]:grid-cols-2 max-[720px]:gap-x-[14px] max-[720px]:gap-y-5 max-[460px]:grid-cols-1">
-            {featuredProducts.slice(0, 4).map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-        </section>
+        <Suspense fallback={<ProductSectionsSkeleton />}>
+          <WeeklyProductsSection />
+        </Suspense>
       </div>
 
       {/* banner mid */}
@@ -93,97 +67,11 @@ export default function Home() {
           Banner Test
         </p>
       </div>
-      {/* seccion televisores */}
+
       <div className="mx-auto w-[calc(100%_-_48px)] max-w-[1820px] py-[36px] max-[720px]:w-[calc(100%_-_32px)] max-[720px]:max-w-[560px] max-[720px]:py-14 flex lg:flex-row flex-col gap-6 ">
-        <div className="w-full">
-          <div className="mb-7 flex items-end justify-between gap-5">
-            <div>
-              <p className="mb-3 text-[0.76rem] font-bold uppercase tracking-[0.12em] text-[#687365]">
-                Hechos para ti
-              </p>
-              <h2 className="m-0 text-[clamp(1.9rem,4vw,2.6rem)] tracking-[-0.05em] border-l-5 border-[rgb(94,234,212)] pl-5">
-                Categoria numero 2 (Lavadoras)
-              </h2>
-            </div>
-            <Link
-              className="pb-[5px] text-[0.94rem] font-bold hover:text-[var(--foreground)]"
-              href="/categoria/category-number-1"
-            >
-              Ver todo{" "}
-              <span className="ml-[5px]" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-4 gap-6 max-[720px]:grid-cols-2 max-[720px]:gap-x-[14px] max-[720px]:gap-y-5 max-[460px]:grid-cols-1">
-            {categoryOneProducts.map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* seccion Lavadoras */}
-      <div className="mx-auto w-[calc(100%_-_48px)] max-w-[1820px] py-[36px] max-[720px]:w-[calc(100%_-_32px)] max-[720px]:max-w-[560px] max-[720px]:py-14 flex lg:flex-row flex-col gap-6 ">
-        <div className="w-full">
-          <div className="mb-7 flex items-end justify-between gap-5">
-            <div>
-              <p className="mb-3 text-[0.76rem] font-bold uppercase tracking-[0.12em] text-[#687365]">
-                Hechos para ti
-              </p>
-              <h2 className="m-0 text-[clamp(1.9rem,4vw,2.6rem)] tracking-[-0.05em] border-l-5 border-[rgb(94,234,212)] pl-5">
-                Categoria numero 3 (Televisores)
-              </h2>
-            </div>
-            <Link
-              className="pb-[5px] text-[0.94rem] font-bold hover:text-[var(--foreground)]"
-              href="/categoria/category-number-1"
-            >
-              Ver todo{" "}
-              <span className="ml-[5px]" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-4 gap-6 max-[720px]:grid-cols-2 max-[720px]:gap-x-[14px] max-[720px]:gap-y-5 max-[460px]:grid-cols-1">
-            {categoryOneProducts.map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* seccion  */}
-      <div className="mx-auto w-[calc(100%_-_48px)] max-w-[1820px] py-[36px] max-[720px]:w-[calc(100%_-_32px)] max-[720px]:max-w-[560px] max-[720px]:py-14 flex lg:flex-row flex-col gap-6 ">
-        <div className="w-full">
-          <div className="mb-7 flex items-end justify-between gap-5">
-            <div>
-              <p className="mb-3 text-[0.76rem] font-bold uppercase tracking-[0.12em] text-[#687365]">
-                Hechos para ti
-              </p>
-              <h2 className="m-0 text-[clamp(1.9rem,4vw,2.6rem)] tracking-[-0.05em] border-l-5 border-[rgb(94,234,212)] pl-5">
-                Categoria numero 1 (Climatización y termas)
-              </h2>
-            </div>
-            <Link
-              className="pb-[5px] text-[0.94rem] font-bold hover:text-[var(--foreground)]"
-              href="/categoria/category-number-1"
-            >
-              Ver todo{" "}
-              <span className="ml-[5px]" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-4 gap-6 max-[720px]:grid-cols-2 max-[720px]:gap-x-[14px] max-[720px]:gap-y-5 max-[460px]:grid-cols-1">
-            {categoryOneProducts.map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-        </div>
+        <Suspense fallback={<ProductSectionsSkeleton />}>
+          <CategoryProductsSections />
+        </Suspense>
       </div>
 
       <div className="mx-auto w-[calc(100%_-_48px)] max-w-[1820px] py-[36px] max-[720px]:w-[calc(100%_-_32px)] max-[720px]:max-w-[560px] max-[720px]:py-14 flex lg:flex-row flex-col gap-6 "></div>
@@ -200,7 +88,7 @@ export default function Home() {
         </div>
         <BrandCarousel />
       </section>
-      
+
       {/* socios  */}
       <section className="mx-auto w-[calc(100%_-_48px)] max-w-[1820px] pb-[36px] max-[720px]:w-[calc(100%_-_32px)] max-[720px]:max-w-[560px]">
         <div className="mb-7">
@@ -353,8 +241,6 @@ export default function Home() {
           </details>
         </div>
       </section>
-
-
     </main>
   );
 }

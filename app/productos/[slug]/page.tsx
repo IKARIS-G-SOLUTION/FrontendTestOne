@@ -2,11 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/product-card";
-import { products } from "@/lib/products";
-
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
-}
+import { getProducts } from "@/services/product.service";
 
 export default function ProductPage({
   params,
@@ -28,6 +24,7 @@ async function ProductDetails({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const products = await getProducts();
   const product = products.find((item) => item.slug === slug);
 
   if (!product) {
@@ -38,7 +35,7 @@ async function ProductDetails({
     .filter(
       (item) =>
         item.slug !== product.slug &&
-        item.category.slug === product.category.slug,
+          item.category.slug === product.category.slug,
     )
     .slice(0, 3);
 
@@ -163,7 +160,7 @@ async function ProductDetails({
           </dl>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
-              href={`https://wa.me/51987654321?text=Hola, me interesan los productos de ${product.name}`}
+              href={`https://wa.me/51987654321?text=${encodeURIComponent(`Hola, me interesa el producto ${product.name}`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full border border-border px-6 text-lg font-semibold bg-green-400 text-white transition-transform duration-150 hover:-translate-y-0.5"
@@ -224,7 +221,7 @@ async function ProductDetails({
           </div>
           <div className="grid grid-cols-3 gap-6 max-[720px]:grid-cols-2 max-[720px]:gap-x-[14px] max-[720px]:gap-y-5 max-[460px]:grid-cols-1">
             {relatedProducts.map((relatedProduct) => (
-              <ProductCard key={relatedProduct.slug} product={relatedProduct} />
+              <ProductCard key={relatedProduct._id} product={relatedProduct} />
             ))}
           </div>
         </section>

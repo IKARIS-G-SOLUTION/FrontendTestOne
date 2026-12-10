@@ -1,26 +1,25 @@
 import Link from "next/link";
+import { getCategories } from "@/services/category.service";
 
-export default function MenuBar() {
+export default async function MenuBar() {
+  const categories = await getCategories();
+
   return (
-    <div className=" flex justify-center w-full overflow-hidden bg-[rgb(94,234,212)] text-white " role="region" aria-label="menu bar">
-      <div className="flex flex-row gap-10 justify-center text-gray-600 font-bold">
-
-        <Link href={"/categoria/category-number-1"} className="p-2 hover:text-gray-950 hover:bg-[rgba(13,148,137,0.23)] border-0 rounded-md">
-          Categoria 1
-        </Link>
-        <Link href={"/categoria/category-number-2"} className="p-2 hover:text-gray-950 hover:bg-[rgba(13,148,137,0.23)] border-0 rounded-md"> 
-          Categoria 2
-        </Link>
-        <Link href={"/categoria/category-number-3"} className="p-2 hover:text-gray-950 hover:bg-[rgba(13,148,137,0.23)] border-0 rounded-md">
-          Categoria 3
-        </Link>
-        <Link href={"/categoria/category-number-4"} className="p-2 hover:text-gray-950 hover:bg-[rgba(13,148,137,0.23)] border-0 rounded-md" >
-          Categoria 4
-        </Link>
-        <Link href={"/categoria/category-number-5"} className="p-2 hover:text-gray-950 hover:bg-[rgba(13,148,137,0.23)] border-0 rounded-md">
-          Categoria 5
-        </Link>
+    <nav
+      className="flex w-full justify-center overflow-x-auto bg-[rgb(94,234,212)] text-gray-600"
+      aria-label="Categorías"
+    >
+      <div className="flex min-w-max justify-center gap-2 font-bold">
+        {categories.map((category) => (
+          <Link
+            className="rounded-md p-2 hover:bg-[rgba(13,148,137,0.23)] hover:text-gray-950"
+            href={`/categoria/${category.slug}`}
+            key={category.slug}
+          >
+            {category.name}
+          </Link>
+        ))}
       </div>
-    </div>
+    </nav>
   );
 }

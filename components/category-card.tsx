@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Category } from "@/lib/categories";
+import type { Category } from "@/types/category";
 
 type CategoryCardProps = {
   category: Category;

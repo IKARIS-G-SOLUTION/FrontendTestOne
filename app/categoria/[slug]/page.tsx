@@ -2,12 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/product-card";
-import { categorias } from "@/lib/categories";
-import { products } from "@/lib/products";
-
-export function generateStaticParams() {
-  return categorias.map((category) => ({ slug: category.slug }));
-}
+import { getProducts } from "@/services/product.service";
 
 export default function CategoryPage({
   params,
@@ -29,7 +24,8 @@ async function CategoryProducts({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const category = categorias.find((item) => item.slug === slug);
+  const products = await getProducts();
+  const category = products.find((product) => product.category.slug === slug)?.category;
 
   if (!category) {
     notFound();
@@ -65,7 +61,7 @@ async function CategoryProducts({
       {categoryProducts.length > 0 && (
         <div className="grid grid-cols-3 gap-6 max-[720px]:grid-cols-2 max-[720px]:gap-x-[14px] max-[720px]:gap-y-5 max-[460px]:grid-cols-1">
           {categoryProducts.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+            <ProductCard key={product._id} product={product} />
           ))}
         </div>
       )}

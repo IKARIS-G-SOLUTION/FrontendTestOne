@@ -6,6 +6,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import AnnouncementBar from "@/components/announcement-bar";
 import MenuBar from "@/components/menubar";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
           <Header />
 
-          <MenuBar />
+          <Suspense fallback={<div className="h-10 w-full animate-pulse bg-muted" />}>
+            <MenuBar />
+          </Suspense>
 
           {children}
           <Footer />

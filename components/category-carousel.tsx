@@ -8,7 +8,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import type { Category } from "@/lib/categories";
+import type { Category } from "@/types/category";
 
 type CategoryCarouselProps = {
   categories: Category[];
